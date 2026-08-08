@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>India Travel Guide - Tour Booking</title>
+
+  <!-- Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #ffffff;
+      font-family: Arial, sans-serif;
+    }
+
+    .hero {
+      background: linear-gradient(to right, #007bff, #00c6ff);
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+      border-radius: 0 0 20px 20px;
+    }
+
+    .hero h1 {
+      font-weight: bold;
+    }
+
+    .location-card {
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .location-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0px 5px 20px rgba(0,0,0,0.2);
+    }
+
+    .section-title {
+      font-weight: bold;
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    #detailsSection {
+      display: none;
+      margin-top: 30px;
+    }
+
+    #confirmationBox {
+      display: none;
+      margin-top: 20px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+      background: #343a40;
+      color: white;
+      border-radius: 10px 10px 0 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO SECTION -->
+  <div class="hero">
+    <h1>🌍 India Travel Guide</h1>
+    <p>Choose your destination and book your dream tour easily!</p>
+  </div>
+
+  <!-- LOCATIONS -->
+  <div class="container mt-4">
+    <h2 class="section-title">Popular Destinations</h2>
+
+    <div class="row mt-4 g-4">
+
+      <div class="col-md-4">
+        <div class="card location-card" onclick="showDetails('Goa')">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/15/33/fc/f0/goa.jpg?w=1200&h=700&s=1" class="card-img-top" height="200">
+          <div class="card-body">
+            <h5 class="card-title">Goa</h5>
+            <p class="card-text">Famous for beaches, nightlife and Portuguese culture.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card location-card" onclick="showDetails('Kerala')">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQc0kSvC6VvxUs9pAH-r1yx0wFzdWwdCXfSOQ&s" class="card-img-top" height="200">
+          <div class="card-body">
+            <h5 class="card-title">Kerala</h5>
+            <p class="card-text">Known for backwaters, hill stations and greenery.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card location-card" onclick="showDetails('Rajasthan')">
+          <img src="https://s7ap1.scene7.com/is/image/incredibleindia/2-mehrangarh-fort-jodhpur-rajasthan-city-hero?qlt=82&ts=1726660925514" class="card-img-top" height="200">
+          <div class="card-body">
+            <h5 class="card-title">Rajasthan</h5>
+            <p class="card-text">Explore forts, palaces and royal heritage.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card location-card" onclick="showDetails('Delhi')">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQPeb8oowKAnqsuEaAOwn7MKWdmD_biR6KXA&s" class="card-img-top" height="200">
+          <div class="card-body">
+            <h5 class="card-title">Delhi</h5>
+            <p class="card-text">The capital city filled with history and monuments.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card location-card" onclick="showDetails('Kashmir')">
+          <img src="https://www.anubhavvacations.in/blog/wp-content/uploads/2025/01/kashmir-featured-1200x801.webp" class="card-img-top" height="200">
+          <div class="card-body">
+            <h5 class="card-title">Kashmir</h5>
+            <p class="card-text">Heaven on Earth with lakes, snow and mountains.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card location-card" onclick="showDetails('Tamil Nadu')">
+          <img src="https://hblimg.mmtcdn.com/content/hubble/img/Tamil%20Nadu/mmt/destination/m_destination-Tamil%20Nadu-landscape_l_400_640.jpg" class="card-img-top" height="200">
+          <div class="card-body">
+            <h5 class="card-title">Tamil Nadu</h5>
+            <p class="card-text">Famous for temples, culture and heritage.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- DETAILS SECTION -->
+    <div id="detailsSection" class="card p-4 shadow mt-5">
+      <h3 id="locationTitle" class="text-primary"></h3>
+
+      <h5 class="mt-3">📌 Places to Visit:</h5>
+      <ul id="placesList" class="list-group mb-4"></ul>
+
+      <!-- BOOKING FORM -->
+      <h4 class="text-success">📝 Book Your Tour</h4>
+      <form id="bookingForm" class="mt-3">
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="name" class="form-control" required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" id="email" class="form-control" required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" id="phone" class="form-control" required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Booking Date</label>
+            <input type="date" id="date" class="form-control" required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Duration (Days)</label>
+            <input type="number" id="duration" class="form-control" min="1" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mt-2">
+          Confirm Booking
+        </button>
+
+      </form>
+    </div>
+
+    <!-- CONFIRMATION MESSAGE -->
+    <div id="confirmationBox" class="alert alert-success shadow p-4 mt-4">
+      <h4>✅ Booking Confirmed!</h4>
+      <p id="confirmationMessage"></p>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer mt-5">
+    <p>© 2026 India Travel Guide | Simple Tour Booking Website</p>
+  </div>
+
+  <script>
+    const locations = {
+      Goa: ["Baga Beach", "Calangute Beach", "Fort Aguada", "Basilica of Bom Jesus", "Dudhsagar Waterfalls"],
+      Kerala: ["Alleppey Backwaters", "Munnar Hills", "Kochi", "Wayanad", "Thekkady"],
+      Rajasthan: ["Jaipur City Palace", "Hawa Mahal", "Jaisalmer Fort", "Udaipur Lake Palace", "Pushkar"],
+      Delhi: ["India Gate", "Red Fort", "Qutub Minar", "Lotus Temple", "Humayun's Tomb"],
+      Kashmir: ["Dal Lake", "Gulmarg", "Pahalgam", "Sonmarg", "Shankaracharya Temple"],
+      "Tamil Nadu": ["Meenakshi Temple", "Mahabalipuram", "Ooty", "Kanyakumari", "Rameshwaram"]
+    };
+
+    let selectedLocation = "";
+
+    function showDetails(location) {
+      selectedLocation = location;
+
+      document.getElementById("detailsSection").style.display = "block";
+      document.getElementById("confirmationBox").style.display = "none";
+
+      document.getElementById("locationTitle").innerText = "Destination: " + location;
+
+      const placesList = document.getElementById("placesList");
+      placesList.innerHTML = "";
+
+      locations[location].forEach(place => {
+        const li = document.createElement("li");
+        li.className = "list-group-item";
+        li.innerText = place;
+        placesList.appendChild(li);
+      });
+
+      // scroll smoothly to details section
+      document.getElementById("detailsSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const phone = document.getElementById("phone").value;
+      const date = document.getElementById("date").value;
+      const duration = document.getElementById("duration").value;
+
+      const message = `
+        <b>Name:</b> ${name} <br>
+        <b>Email:</b> ${email} <br>
+        <b>Phone:</b> ${phone} <br>
+        <b>Destination:</b> ${selectedLocation} <br>
+        <b>Date of Booking:</b> ${date} <br>
+        <b>Duration:</b> ${duration} Days <br>
+        <br>
+        🎉 Your tour has been successfully booked!
+      `;
+
+      document.getElementById("confirmationMessage").innerHTML = message;
+      document.getElementById("confirmationBox").style.display = "block";
+
+      document.getElementById("confirmationBox").scrollIntoView({ behavior: "smooth" });
+
+      document.getElementById("bookingForm").reset();
+    });
+  </script>
+
+</body>
+</html>
